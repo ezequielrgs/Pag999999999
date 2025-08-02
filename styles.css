@@ -1,0 +1,133 @@
+/* Estilos generales */
+body {
+  font-family: sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 40px;
+  background-color: white;
+}
+
+/* Ejercicio 1: Caja Decorativa Animada */
+.caja-animada {
+  position: relative;
+  width: 200px;
+  height: 100px;
+  background-color: lightblue;
+  color: white;
+  text-align: center;
+  line-height: 100px;
+  font-weight: bold;
+  overflow: hidden;
+}
+.caja-animada::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  width: 210px;
+  height: 110px;
+  border: 3px solid yellow;
+  animation: bordeAnimado 3s infinite alternate;
+}
+@keyframes bordeAnimado {
+  0% {
+    transform: rotate(0deg) scale(1);
+    border-color: orange;
+  }
+  100% {
+    transform: rotate(5deg) scale(1.05);
+    border-color: yellowgreen;
+  }
+}
+
+/* Ejercicio 2: Botón con Efecto de Brillo */
+.boton-brillo {
+  position: relative;
+  padding: 12px 30px;
+  font-size: 16px;
+  background-color: darkblue;
+  color: white;
+  border: none;
+  cursor: pointer;
+  overflow: hidden;
+}
+.boton-brillo::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.4);
+  transform: skewX(-30deg);
+}
+.boton-brillo:hover::after {
+  animation: brillo 0.8s forwards;
+}
+@keyframes brillo {
+  0% {
+    left: -75%;
+  }
+  100% {
+    left: 130%;
+  }
+}
+
+/* Ejercicio 3: Mensaje Emergente Animado */
+.mensaje-emergente {
+  position: relative;
+  font-size: 18px;
+  background-color: lightgreen;
+  padding: 20px;
+  border-left: 5px solid green;
+}
+.mensaje-emergente::after {
+  content: "🔔";
+  position: absolute;
+  left: -30px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0;
+  animation: aparecer 3s infinite;
+}
+@keyframes aparecer {
+  0%, 100% {
+    opacity: 0;
+    left: -30px;
+  }
+  50% {
+    opacity: 1;
+    left: 0px;
+  }
+}
+
+.tarjeta-info {
+  position: relative;
+  background-color: white;
+  padding: 20px;
+  border: 1px solid gray;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.tarjeta-info::before {
+  content: "INFO";
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background-color: blue;
+  color: white;
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 4px;
+  animation: pulsar 1.5s infinite;
+}
+@keyframes pulsar {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.7;
+  }
+}
